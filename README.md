@@ -4,6 +4,8 @@ A working Four Pillars app on the [AstroWay API](https://api.astroway.info): bir
 
 **Live demo: [api.astroway.info/demo/bazi/](https://api.astroway.info/demo/bazi/)**
 
+[![The live demo after two calls: the four pillars with hidden stems, the element balance and the day master](.github/screenshot.png)](https://api.astroway.info/demo/bazi/)
+
 Two calls do all of it. `POST /v1/bazi/chart` returns the four pillars with their hidden stems, na yin and twelve-stage phase, the day master, the element balance three ways, the strength verdict with its reasoning, the symbolic stars from both reference pillars and every combination, clash or punishment between the branches. `POST /v1/bazi/luck-pillars` returns Da Yun: the direction, the solar term it was counted to, the starting age and ten pillars of ten years each. There is no local calendar library and no ephemeris in this repo.
 
 ## Run it
