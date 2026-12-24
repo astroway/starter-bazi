@@ -187,7 +187,9 @@ async function serveStatic(res, pathname) {
 const MOUNT = (process.env.BASE_PATH ?? '/').replace(/\/+$/, '');
 
 const server = createServer((req, res) => {
-  const url = new URL(req.url ?? '/', 'http://localhost');
+  /* `//%5B/` is not a URL: thrown here, it would stop the server for everyone. */
+  let url;
+  try { url = new URL(req.url ?? '/', 'http://localhost'); } catch { res.writeHead(400).end('Bad request'); return; }
   const pathname = MOUNT && url.pathname.startsWith(MOUNT)
     ? url.pathname.slice(MOUNT.length) || '/'
     : url.pathname;
